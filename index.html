@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kudos Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Kudos Dashboard</h1>
+        <p>Recognize colleagues with a short appreciation note.</p>
+      </div>
+      <div class="admin-toolbar">
+        <label class="toggle-label">
+          <input type="checkbox" id="admin-mode" />
+          Admin mode
+        </label>
+        <span class="admin-hint">Enable to hide or delete inappropriate kudos from the public feed.</span>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel" id="kudos-panel">
+        <h2>Give Kudos</h2>
+        <form id="kudos-form">
+          <label for="recipient">Select a colleague</label>
+          <select id="recipient" required>
+            <option value="" disabled selected>Select a teammate</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" maxlength="250" placeholder="Write something nice..." required></textarea>
+          <div class="meta-row">
+            <span id="message-count">0 / 250</span>
+          </div>
+
+          <button type="submit" class="primary-button">Send Kudos</button>
+          <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="panel" id="feed-panel">
+        <h2>Recent Kudos</h2>
+        <div id="feed-empty" class="empty-state">No kudos yet. Send one now!</div>
+        <ul id="kudos-feed" class="feed-list"></ul>
+      </section>
+
+      <section class="panel" id="hidden-panel" hidden>
+        <h2>Hidden Kudos</h2>
+        <p class="admin-hint">Hidden kudos are only visible in admin mode and can be restored or permanently deleted.</p>
+        <div id="hidden-empty" class="empty-state">No hidden kudos.</div>
+        <ul id="hidden-feed" class="feed-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
